@@ -3,7 +3,6 @@ import { FaSearch } from "react-icons/fa";
 import "./App.css";
 
 export default function App() {
-  // --- tree (unchanged) ---
   const tree = [
     {
       id: "pfizer",
@@ -45,17 +44,17 @@ export default function App() {
     }
   ];
 
-  // --- state ---
+
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(new Set(["pfizer"]));
   const [sel, setSel] = useState(null);
 
-  // data from API
+  
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // --- toggle expand/collapse ---
+  
   const toggle = (id, e) => {
     e.stopPropagation();
     setOpen(s => {
@@ -65,7 +64,7 @@ export default function App() {
     });
   };
 
-  // --- search filter keeping parents ---
+  
   const filterTree = (nodes, term) => {
     if (!term) return nodes;
     term = term.trim().toLowerCase();
@@ -81,21 +80,20 @@ export default function App() {
   };
   const filtered = useMemo(() => filterTree(tree, q), [tree, q]);
 
-  // --- map node id -> free API endpoint (JSONPlaceholder) ---
-  // Feel free to change mappings to any public API or endpoint.
+  
   const API_BASE = "https://jsonplaceholder.typicode.com";
   const apiMap = {
-    pfizer: "/users/1",           // enterprise info (single object)
-    emea: "/users/2",             // regional manager (single object)
-    grange: "/albums?userId=1",   // site: albums (array)
-    drug: "/todos?userId=1",      // area: tasks (array)
-    purif2: "/posts?userId=1",    // process cell: posts (array)
-    lyo: "/posts?userId=2",       // process cell: posts (array)
-    puurs: "/users/3",            // site-level user
-    pc1: "/posts?userId=3"        // process cell: posts
+    pfizer: "/users/1",           
+    emea: "/users/2",            
+    grange: "/albums?userId=1",   
+    drug: "/todos?userId=1",      
+    purif2: "/posts?userId=1",    
+    lyo: "/posts?userId=2",       
+    puurs: "/users/3",            
+    pc1: "/posts?userId=3"        
   };
 
-  // --- fetch records when selected node changes ---
+  
   useEffect(() => {
     if (!sel) {
       setRecords([]);
@@ -104,7 +102,7 @@ export default function App() {
       return;
     }
 
-    const path = apiMap[sel.id] || "/posts"; // fallback endpoint
+    const path = apiMap[sel.id] || "/posts";
     const url = `${API_BASE}${path}`;
 
     setLoading(true);
@@ -117,7 +115,7 @@ export default function App() {
         return res.json();
       })
       .then(data => {
-        setRecords(Array.isArray(data) ? data : [data]); // normalize to array
+        setRecords(Array.isArray(data) ? data : [data]);
         setLoading(false);
       })
       .catch(err => {
@@ -126,7 +124,6 @@ export default function App() {
       });
   }, [sel]);
 
-  // --- recursive renderer (unchanged behavior) ---
   function NodeList({ nodes = [], depth = 0 }) {
     return (
       <ul className="node-list" style={{ paddingLeft: depth ? 12 : 0 }}>
@@ -152,7 +149,7 @@ export default function App() {
     );
   }
 
-  // --- render table for array of objects ---
+  
   function DataTable({ rows = [] }) {
     if (!rows.length) return null;
     const headers = Object.keys(rows[0]);
@@ -188,7 +185,7 @@ export default function App() {
             value={q}
             onChange={e => setQ(e.target.value)}
           />
-          <button className="btn1" onClick={() => { /* no-op, search is live */ }}><FaSearch /></button>
+          <button className="btn1" onClick={() => { }}><FaSearch /></button>
         </div>
 
         <div className="quick-row">
